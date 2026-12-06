@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="200" viewBox="0 0 900 200" role="img" aria-label="Ivan Sazoniuk, technical application support">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#161b2e"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#58a6ff"/>
+      <stop offset="1" stop-color="#a371f7"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#ffffff" stroke-opacity="0.04"/>
+    </pattern>
+  </defs>
+  <rect width="900" height="200" rx="14" fill="url(#bg)"/>
+  <rect width="900" height="200" rx="14" fill="url(#grid)"/>
+  <rect x="0" y="196" width="900" height="4" fill="url(#accent)"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <circle cx="44" cy="40" r="6" fill="#ff5f56"/>
+    <circle cx="64" cy="40" r="6" fill="#ffbd2e"/>
+    <circle cx="84" cy="40" r="6" fill="#27c93f"/>
+    <text x="40" y="92" font-size="34" font-weight="700" fill="#e6edf3"
+          font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">Ivan Sazoniuk</text>
+    <text x="40" y="126" font-size="16" fill="#8b949e">
+      <tspan fill="#58a6ff">$</tspan> whoami
+      <tspan fill="#c9d1d9">→ technical application support · tools builder</tspan>
+    </text>
+    <text x="40" y="156" font-size="16" fill="#8b949e">
+      <tspan fill="#58a6ff">$</tspan> stack
+      <tspan fill="#c9d1d9">→ python · sql · linux · docker · fastapi</tspan>
+      <tspan fill="#a371f7">▍</tspan>
+    </text>
+  </g>
+
+  <g transform="translate(720 52)" fill="none" stroke="#58a6ff" stroke-width="2" opacity="0.85">
+    <rect x="0" y="0" width="120" height="84" rx="8" stroke-opacity="0.5"/>
+    <path d="M16 26 l14 12 l-14 12" stroke="#a371f7"/>
+    <path d="M40 54 h30" stroke="#e6edf3" stroke-opacity="0.7"/>
+  </g>
+</svg>
