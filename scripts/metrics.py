@@ -17,11 +17,16 @@ ASSETS = ROOT / "assets"
 API = "https://api.github.com"
 SKIP = {USER, f"{USER}.github.io"}
 
-BG, PANEL, LINE = "#1d1730", "#251d3c", "#3a2f5a"
-CREAM, DIM = "#f6e7c8", "#a99bbf"
-CORAL, AMBER, LILAC, MINT, SKY = "#ff7059", "#ffb454", "#b49cff", "#7fd1b9", "#7ab8ff"
-LANG_COLORS = [CORAL, AMBER, LILAC, MINT, SKY, "#f78fb3"]
-MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace"
+THEMES = {
+    "dark": dict(bg="#0d1117", panel="#161b22", line="#30363d", ink="#e6edf3", dim="#8b949e",
+                 accent="#3fc49e", key="#d2a8ff", repo="#58a6ff"),
+    "light": dict(bg="#ffffff", panel="#f6f8fa", line="#d0d7de", ink="#1f2328", dim="#59636e",
+                  accent="#1a7f64", key="#8250df", repo="#0969da"),
+}
+LANG = {"Python": "#3572A5", "TypeScript": "#3178c6", "JavaScript": "#f1e05a", "Go": "#00ADD8",
+        "Rust": "#dea584", "Java": "#b07219", "C#": "#178600"}
+SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
+MONO = "ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace"
 
 
 def get(path):
@@ -82,103 +87,93 @@ def ago(delta):
         return f"{m // 60}h ago"
     return f"{m // 1440}d ago"
 
-
-def window(w, h, title, body):
-    stripes = "".join(f'<rect x="12" y="{9 + i * 4}" width="{w - 24}" height="1.5" fill="{LINE}"/>' for i in range(4))
+def card(T, w, h, title, body):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(title)}">
-  <rect width="{w}" height="{h}" rx="14" fill="{BG}"/>
-  <rect x=".75" y=".75" width="{w - 1.5}" height="{h - 1.5}" rx="13.5" fill="none" stroke="{LINE}" stroke-width="1.5"/>
-  {stripes}
-  <rect x="{w / 2 - len(title) * 4.6 - 14}" y="6" width="{len(title) * 9.2 + 28}" height="20" fill="{BG}"/>
-  <text x="{w / 2}" y="21" text-anchor="middle" font-family="{MONO}" font-size="13" fill="{DIM}">{escape(title)}</text>
-  <rect x="18" y="8" width="14" height="14" rx="3" fill="{BG}" stroke="{CORAL}" stroke-width="1.5"/>
+  <rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="8" fill="{T['bg']}" stroke="{T['line']}"/>
+  <path d="M.5 40.5 V8.5 a8 8 0 0 1 8 -8 H{w - 8.5} a8 8 0 0 1 8 8 V40.5z" fill="{T['panel']}"/>
+  <line x1="0" y1="40.5" x2="{w}" y2="40.5" stroke="{T['line']}"/>
+  <circle cx="22" cy="20.5" r="5" fill="{T['line']}"/><circle cx="38" cy="20.5" r="5" fill="{T['line']}"/><circle cx="54" cy="20.5" r="5" fill="{T['line']}"/>
+  <text x="74" y="25" font-family="{MONO}" font-size="13" fill="{T['dim']}">{escape(title)}</text>
 {body}
 </svg>
 '''
 
 
-def portrait(x, y, w, h):
+def portrait(T, x, y, w, h):
     path = ASSETS / "portrait.txt"
-    if path.exists():
-        rows = path.read_text(encoding="utf-8").rstrip("\n").split("\n")
-    else:
-        rows = DUCK_ASCII
-    lh = h / len(rows)
-    fs = lh * 1.05
-    shades = [CORAL, AMBER, CREAM]
-    out = [f'<rect x="{x}" y="{y - 8}" width="{w}" height="{h + 16}" rx="10" fill="{PANEL}"/>']
+    rows = path.read_text(encoding="utf-8").rstrip("\n").split("\n") if path.exists() else None
+    out = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="{T['panel']}" stroke="{T['line']}"/>']
+    if not rows:
+        img = ASSETS / "patch.png"
+        if img.exists():
+            import base64
+            data = base64.b64encode(img.read_bytes()).decode()
+            out.append(f'<image x="{x + 15}" y="{y + 50}" width="{w - 30}" height="{h - 100}" preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,{data}"/>')
+            out.append(f'<text x="{x + w / 2}" y="{y + h - 18}" text-anchor="middle" font-family="{MONO}" font-size="12" fill="{T['dim']}">Patch eats bugs</text>')
+        return "\n".join(out)
+    lh = (h - 20) / len(rows)
     for i, row in enumerate(rows):
-        col = shades[min(2, i * 3 // len(rows))]
-        out.append(f'<text x="{x + 10}" y="{y + (i + .8) * lh:.1f}" font-family="{MONO}" font-size="{fs:.1f}" '
-                   f'textLength="{w - 20}" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="{col}">{escape(row)}</text>')
+        out.append(f'<text x="{x + 10}" y="{y + 10 + (i + .8) * lh:.1f}" font-family="{MONO}" font-size="{lh * 1.05:.1f}" '
+                   f'textLength="{w - 20}" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="{T['accent']}">{escape(row)}</text>')
     return "\n".join(out)
 
 
-DUCK_ASCII = [
-    "                  ",
-    "         ____     ",
-    "       /    o\\__  ",
-    "      |      ___> ",
-    "  _    \\    /     ",
-    " | \\___/    \\     ",
-    " |           |    ",
-    "  \\         /     ",
-    "   '-.___.-'      ",
-    " ~~~~~~~~~~~~~~~~ ",
-]
-
-
-def about(m):
-    lang_total = sum(v for _, v in m["langs"]) or 1
-    top = " · ".join(f"{k} {v * 100 // lang_total}%" for k, v in m["langs"][:3])
-    rows = [
-        ("Role", "Technical application support"),
-        ("Location", "Europe, open to remote"),
-        ("Languages", "English C1 · German B1 · UA · RU"),
-        ("Support since", "2023"),
-        ("Repos", f"{m['repos']} public · {m['stars']} stars"),
-        ("Commits", f"{m['commits']} in the last 12 months"),
-        ("Top code", top),
-        ("Debugger", "rubber duck, then the logs"),
-    ]
-    lines = [
-        f'<text x="330" y="70" font-family="{MONO}" font-size="20" font-weight="700" fill="{CORAL}">ivan<tspan fill="{CREAM}">@</tspan><tspan fill="{AMBER}">systemfailur3</tspan></text>',
-        f'<rect x="330" y="80" width="300" height="2" fill="{LINE}"/>',
-    ]
-    for i, (k, v) in enumerate(rows):
-        y = 112 + i * 27
-        lines.append(f'<text x="330" y="{y}" font-family="{MONO}" font-size="15" fill="{LILAC}" font-weight="700">{escape(k)}<tspan fill="{DIM}">:</tspan> '
-                     f'<tspan fill="{CREAM}" font-weight="400">{escape(v)}</tspan></text>')
-    for i, c in enumerate([CORAL, AMBER, CREAM, MINT, SKY, LILAC, "#f78fb3", PANEL]):
-        lines.append(f'<rect x="{330 + i * 30}" y="340" width="26" height="16" rx="3" fill="{c}"/>')
-    lines.append(f'<text x="870" y="352" text-anchor="end" font-family="{MONO}" font-size="11" fill="{DIM}">updated {m["date"]}</text>')
-    body = portrait(30, 52, 270, 300) + "\n" + "\n".join(lines)
-    return window(900, 380, "about.sh", body)
-
-
-def activity(m):
-    x0 = 30
-    bars = [f'<text x="{x0}" y="62" font-family="{MONO}" font-size="15" font-weight="700" fill="{CREAM}">$ git log <tspan fill="{DIM}" font-weight="400">--all-repos -5</tspan></text>']
-    for i, (when, repo, msg) in enumerate(m["recent"]):
-        y = 92 + i * 24
-        msg = msg if len(msg) <= 30 else msg[:29] + "…"
-        bars.append(f'<text x="{x0}" y="{y}" font-family="{MONO}" font-size="13" fill="{DIM}" xml:space="preserve">{escape(when.rjust(7))}  '
-                    f'<tspan fill="{AMBER}">{escape(repo)}</tspan> <tspan fill="{CREAM}">{escape(msg)}</tspan></text>')
+def about(m, T):
     total = sum(v for _, v in m["langs"]) or 1
-    lx, ly, lw = 545, 90, 325
-    seg, cx = [f'<text x="{lx}" y="62" font-family="{MONO}" font-size="15" font-weight="700" fill="{CREAM}">code by language</text>'], lx
-    for i, (k, v) in enumerate(m["langs"]):
+    top = " · ".join(f"{k} {v * 100 // total}%" for k, v in m["langs"][:3])
+    rows = [
+        ("role", "Technical application support"),
+        ("location", "Europe, open to remote"),
+        ("languages", "English C1 · German B1 · Ukrainian · Russian"),
+        ("support since", "2023"),
+        ("repos", f"{m['repos']} public"),
+        ("commits", f"{m['commits']} in the last 12 months"),
+        ("top code", top),
+        ("approach", "logs first, then the fix, then the write-up"),
+    ]
+    x = 320
+    out = [f'<text x="{x}" y="82" font-family="{SANS}" font-size="22" font-weight="600" fill="{T['ink']}">Ivan Sazoniuk</text>',
+           f'<text x="{x}" y="104" font-family="{MONO}" font-size="13" fill="{T['dim']}">@systemfailur3</text>',
+           f'<line x1="{x}" y1="120" x2="870" y2="120" stroke="{T['line']}"/>']
+    for i, (k, v) in enumerate(rows):
+        y = 148 + i * 26
+        out.append(f'<text x="{x}" y="{y}" font-family="{MONO}" font-size="13" fill="{T['key']}">{escape(k)}</text>'
+                   f'<text x="{x + 130}" y="{y}" font-family="{SANS}" font-size="14" fill="{T['ink']}">{escape(v)}</text>')
+    out.append(f'<text x="870" y="370" text-anchor="end" font-family="{MONO}" font-size="11" fill="{T['dim']}">updated {m["date"]}</text>')
+    return card(T, 900, 390, "about.md", portrait(T, 24, 60, 270, 310) + "\n" + "\n".join(out))
+
+
+def activity(m, T):
+    out = [f'<text x="24" y="72" font-family="{SANS}" font-size="14" font-weight="600" fill="{T['ink']}">Recent commits</text>']
+    for i, (when, repo, msg) in enumerate(m["recent"]):
+        y = 102 + i * 26
+        msg = msg if len(msg) <= 34 else msg[:33] + "…"
+        out.append(f'<circle cx="30" cy="{y - 4}" r="4" fill="none" stroke="{T['dim']}" stroke-width="1.5"/>'
+                   f'<text x="44" y="{y}" font-family="{SANS}" font-size="13" fill="{T['repo']}" font-weight="600">{escape(repo)}</text>'
+                   f'<text x="148" y="{y}" font-family="{SANS}" font-size="13" fill="{T['ink']}">{escape(msg)}</text>'
+                   f'<text x="530" y="{y}" text-anchor="end" font-family="{SANS}" font-size="12" fill="{T['dim']}">{escape(when)}</text>')
+    total = sum(v for _, v in m["langs"]) or 1
+    lx, lw = 570, 306
+    out.append(f'<line x1="550" y1="56" x2="550" y2="214" stroke="{T['line']}"/>')
+    out.append(f'<text x="{lx}" y="72" font-family="{SANS}" font-size="14" font-weight="600" fill="{T['ink']}">Languages</text>')
+    out.append(f'<clipPath id="bar"><rect x="{lx}" y="88" width="{lw}" height="8" rx="4"/></clipPath><g clip-path="url(#bar)">')
+    cx = lx
+    for k, v in m["langs"]:
         w = v / total * lw
-        seg.append(f'<rect x="{cx:.1f}" y="{ly}" width="{max(w - 2, 1):.1f}" height="16" rx="3" fill="{LANG_COLORS[i]}"/>')
+        out.append(f'<rect x="{cx:.1f}" y="88" width="{w + .5:.1f}" height="8" fill="{LANG.get(k, T['dim'])}"/>')
         cx += w
-        row, col = divmod(i, 2)
-        seg.append(f'<rect x="{lx + col * 165}" y="{128 + row * 24}" width="10" height="10" rx="2" fill="{LANG_COLORS[i]}"/>'
-                   f'<text x="{lx + col * 165 + 16}" y="{137 + row * 24}" font-family="{MONO}" font-size="13" fill="{CREAM}">{escape(k)} <tspan fill="{DIM}">{v * 100 / total:.0f}%</tspan></text>')
-    return window(900, 220, "stats.sh", "\n".join(bars + seg))
+    out.append('</g>')
+    for i, (k, v) in enumerate(m["langs"]):
+        y = 124 + i * 22
+        out.append(f'<circle cx="{lx + 5}" cy="{y - 4}" r="5" fill="{LANG.get(k, T['dim'])}"/>'
+                   f'<text x="{lx + 16}" y="{y}" font-family="{SANS}" font-size="13" font-weight="600" fill="{T['ink']}">{escape(k)}</text>'
+                   f'<text x="{lx + lw}" y="{y}" text-anchor="end" font-family="{SANS}" font-size="13" fill="{T['dim']}">{v * 100 / total:.1f}%</text>')
+    return card(T, 900, 240, "activity", "\n".join(out))
 
 
 if __name__ == "__main__":
     m = collect()
-    (ASSETS / "about.svg").write_text(about(m), encoding="utf-8")
-    (ASSETS / "stats.svg").write_text(activity(m), encoding="utf-8")
+    for name, T in THEMES.items():
+        (ASSETS / f"about-{name}.svg").write_text(about(m, T), encoding="utf-8")
+        (ASSETS / f"stats-{name}.svg").write_text(activity(m, T), encoding="utf-8")
     print(json.dumps({k: v for k, v in m.items() if k != "weeks"}))

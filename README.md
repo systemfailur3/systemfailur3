@@ -1,6 +1,10 @@
-<img src="assets/header.svg" alt="Ivan Sazoniuk, technical application support" width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/about-dark.svg">
+  <img src="assets/about-light.svg" alt="Ivan Sazoniuk, technical application support. Europe, open to remote. English C1, German B1." width="100%">
+</picture>
 
-<img src="assets/about.svg" alt="About: technical application support, Europe, open to remote, English C1, German B1" width="100%">
+I work where software meets the people using it: reproduce the bug, read the logs, find the cause,
+write it down so it doesn't happen twice.
 
 ## Projects
 
@@ -43,13 +47,16 @@ Each one started from a real problem. The READMEs explain the bug that taught me
 
 ## Activity
 
-<img src="assets/stats.svg" alt="Recent commits and code by language, updated daily" width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
+  <img src="assets/stats-light.svg" alt="Recent commits and languages, updated daily" width="100%">
+</picture>
 
 What I build next is on the [roadmap](https://github.com/users/systemfailur3/projects/2).
 
 ## Contact
 
-<a href="mailto:ivan.sazoniuk@gmail.com"><img alt="Email" src="https://img.shields.io/badge/ivan.sazoniuk@gmail.com-ff7059?style=for-the-badge&logo=gmail&logoColor=white"></a>
-<a href="https://www.linkedin.com/in/systemfailur3"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-systemfailur3-b49cff?style=for-the-badge&logo=linkedin&logoColor=white"></a>
+<a href="mailto:ivan.sazoniuk@gmail.com"><img alt="Email" src="https://img.shields.io/badge/ivan.sazoniuk%40gmail.com-1a7f64?style=for-the-badge&logo=gmail&logoColor=white"></a>
+<a href="https://www.linkedin.com/in/systemfailur3"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-systemfailur3-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white"></a>
 
-<sub>ivan.sazoniuk@gmail.com · Europe, open to remote</sub>
+ivan.sazoniuk@gmail.com · Europe, open to remote
