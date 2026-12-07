@@ -8,14 +8,20 @@
   <img src="assets/whatido-light.png" alt="What I do: find the cause, automate routine, build small tools, write it down." width="100%">
 </picture>
 
-### What I work with
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/h-stack-dark.png">
+  <img src="assets/h-stack-light.png" alt="What I work with" width="100%">
+</picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.png">
   <img src="assets/stack-light.png" alt="Stack. Languages: Python, TypeScript, JavaScript, Bash, SQL. Backend: FastAPI, Flask, SQLite, SQLAlchemy, WebSocket. Apps: React, Electron, OpenCV, Playwright, Telegram bots. Ops: Linux, Docker, Nginx, Git, GitHub Actions." width="100%">
 </picture>
 
-### Projects
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/h-projects-dark.png">
+  <img src="assets/h-projects-light.png" alt="Projects" width="100%">
+</picture>
 
 Every project started from a real problem. Click a card for the code, or open the notes under it.
 
@@ -104,6 +110,11 @@ Every project started from a real problem. Click a card for the code, or open th
 <br>
 
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/h-activity-dark.png">
+  <img src="assets/h-activity-light.png" alt="Activity" width="100%">
+</picture>
+
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
   <img src="assets/stats-light.svg" alt="Activity: commits in the last 12 months, public projects, last commit, recent commits and languages. Updated daily." width="100%">
 </picture>
@@ -112,7 +123,10 @@ What I build next is on the [roadmap](https://github.com/users/systemfailur3/pro
 
 <br>
 
-### Contact
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/h-contact-dark.png">
+  <img src="assets/h-contact-light.png" alt="Contact" width="100%">
+</picture>
 
 Got a question, a job, or a bug that won't go away? **[Open a ticket](https://github.com/systemfailur3/systemfailur3/issues/new?template=say-hi.yml)** and I'll pick it up, or write to ivan.sazoniuk@gmail.com.
 
