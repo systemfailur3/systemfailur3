@@ -1,62 +1,55 @@
 <img src="assets/header.svg" alt="Ivan Sazoniuk, technical application support" width="100%">
 
-<img src="assets/whoami.svg" alt="whoami: Ivan Sazoniuk, technical application support" width="100%">
+<img src="assets/about.svg" alt="About: technical application support, Europe, open to remote, English C1, German B1" width="100%">
 
-### `$ ./queue --status`
+## Projects
 
-Outside of tickets I build tools. Each one comes with tests and a write-up of the bug
-that taught me the most.
+Each one started from a real problem. The READMEs explain the bug that taught me the most.
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/systemfailur3/ally">
-        <img src="https://raw.githubusercontent.com/systemfailur3/ally/main/docs/chat.png" alt="Ally">
-      </a>
-      <h3><a href="https://github.com/systemfailur3/ally">Ally</a></h3>
-      Desktop voice assistant. Picks a model per message, falls back when one is down,
-      remembers what you told it. Locked-down localhost API (the first version wasn't).
-      <br><sub>Electron · React · FastAPI · WebSocket · Ollama</sub>
+      <a href="https://github.com/systemfailur3/ally"><img src="https://raw.githubusercontent.com/systemfailur3/ally/main/docs/chat.png" alt="Ally"></a>
+      <h3><a href="https://github.com/systemfailur3/ally">Ally</a> <sub>desktop assistant</sub></h3>
+      <b>Problem:</b> one model goes down and the assistant goes down with it. And "localhost only" was not private: any open website could talk to it.<br>
+      <b>Solution:</b> per-message routing with failover and growing cooldowns; origin allow-list + per-install token; keys in the OS keychain.<br>
+      <sub>Electron · React · FastAPI · WebSocket · Ollama · 35 tests</sub>
     </td>
     <td width="50%" valign="top">
-      <a href="https://github.com/systemfailur3/octovision">
-        <img src="https://raw.githubusercontent.com/systemfailur3/octovision/main/docs/demo.gif" alt="OctoVision">
-      </a>
-      <h3><a href="https://github.com/systemfailur3/octovision">OctoVision</a></h3>
-      UI automation by pixels: finds buttons with OpenCV, closes popups in its way,
-      and refuses to click through a dark modal overlay.
-      <br><sub>Python · OpenCV · Playwright · pytest</sub>
+      <a href="https://github.com/systemfailur3/octovision"><img src="https://raw.githubusercontent.com/systemfailur3/octovision/main/docs/demo.gif" alt="OctoVision"></a>
+      <h3><a href="https://github.com/systemfailur3/octovision">OctoVision</a> <sub>UI automation by pixels</sub></h3>
+      <b>Problem:</b> automate an app with no API and no access to its code. The bot "succeeded" while clicking a dark overlay.<br>
+      <b>Solution:</b> OpenCV template matching with a brightness guard, popup recovery, flows as JSON, a <code>check</code> command that shows what it sees.<br>
+      <sub>Python · OpenCV · Playwright · 17 tests</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/systemfailur3/kennylab">
-        <img src="https://raw.githubusercontent.com/systemfailur3/kennylab/main/docs/screenshots/license.png" alt="KENNYLAB" width="48%">
-        <img src="https://raw.githubusercontent.com/systemfailur3/kennylab/main/docs/screenshots/shop.png" alt="KENNYLAB catalogue" width="48%">
-      </a>
-      <h3><a href="https://github.com/systemfailur3/kennylab">KENNYLAB</a></h3>
-      Beat store inside Telegram: bot, Mini App, crypto checkout, PDF licenses.
-      Server-side pricing, signed webhooks, orders delivered exactly once.
-      <br><sub>FastAPI · python-telegram-bot · SQLite · Nginx</sub>
+      <a href="https://github.com/systemfailur3/kennylab"><img src="https://raw.githubusercontent.com/systemfailur3/kennylab/main/docs/screenshots/shop.png" alt="KENNYLAB" width="48%"> <img src="https://raw.githubusercontent.com/systemfailur3/kennylab/main/docs/screenshots/license.png" alt="KENNYLAB licenses" width="48%"></a>
+      <h3><a href="https://github.com/systemfailur3/kennylab">KENNYLAB</a> <sub>shop inside Telegram</sub></h3>
+      <b>Problem:</b> sell beats where the buyers already are, pay in crypto, deliver files and a license without manual work.<br>
+      <b>Solution:</b> bot + Mini App + FastAPI; prices from the server, signed webhooks, each order delivered exactly once.<br>
+      <sub>FastAPI · python-telegram-bot · SQLite · Nginx</sub>
     </td>
     <td width="50%" valign="top">
-      <a href="https://github.com/systemfailur3/library-desk">
-        <img src="https://raw.githubusercontent.com/systemfailur3/library-desk/main/docs/screenshots/catalogue.png" alt="Library Desk">
-      </a>
-      <h3><a href="https://github.com/systemfailur3/library-desk">Library Desk</a></h3>
-      Library system with a fair reservation queue and race-safe checkouts.
-      JSON API, Docker, CI, 47 tests.
-      <br><sub>Flask · SQLAlchemy · Docker · GitHub Actions</sub>
+      <a href="https://github.com/systemfailur3/library-desk"><img src="https://raw.githubusercontent.com/systemfailur3/library-desk/main/docs/screenshots/catalogue.png" alt="Library Desk"></a>
+      <h3><a href="https://github.com/systemfailur3/library-desk">Library Desk</a> <sub>loans and reservations</sub></h3>
+      <b>Problem:</b> two readers must never get the last copy, and the queue has to be fair.<br>
+      <b>Solution:</b> one guarded SQL update instead of check-then-write, a first-come queue that hands a returned copy to the next reader, JSON API and CLI.<br>
+      <sub>Flask · SQLAlchemy · Docker · GitHub Actions · 47 tests</sub>
     </td>
   </tr>
 </table>
 
-### `$ cat stack.txt`
+## Activity
 
-`Python` `SQL` `Linux` `Docker` `Nginx` `Git` `REST / WebSocket APIs` `FastAPI` `Flask` `TypeScript` `React`
+<img src="assets/stats.svg" alt="Recent commits and code by language, updated daily" width="100%">
 
-### `$ ./contact`
+What I build next is on the [roadmap](https://github.com/users/systemfailur3/projects/2).
 
-<a href="https://www.linkedin.com/in/systemfailur3"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-Ivan_Sazoniuk-0A66C2?logo=linkedin&logoColor=white"></a>
+## Contact
 
-What I build next: [roadmap](https://github.com/users/systemfailur3/projects/2)
+<a href="mailto:ivan.sazoniuk@gmail.com"><img alt="Email" src="https://img.shields.io/badge/ivan.sazoniuk@gmail.com-ff7059?style=for-the-badge&logo=gmail&logoColor=white"></a>
+<a href="https://www.linkedin.com/in/systemfailur3"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-systemfailur3-b49cff?style=for-the-badge&logo=linkedin&logoColor=white"></a>
+
+<sub>ivan.sazoniuk@gmail.com · Europe, open to remote</sub>
