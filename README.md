@@ -1,13 +1,11 @@
 <img src="assets/header.svg" alt="Ivan Sazoniuk, technical application support" width="100%">
 
-I work where software meets the people using it: reproduce the bug, read the logs,
-find the cause, write it down so it doesn't happen twice. Background in IT support
-and Linux administration, part-time B.Sc. in cybersecurity. Based in Europe, open to remote.
+<img src="assets/whoami.svg" alt="whoami: Ivan Sazoniuk, technical application support" width="100%">
 
-Outside of tickets I build tools. Each one below comes with tests and a security section,
-because the bugs taught me more than the features did.
+### `$ ./queue --status`
 
-## Projects
+Outside of tickets I build tools. Each one comes with tests and a write-up of the bug
+that taught me the most.
 
 <table>
   <tr>
@@ -53,10 +51,12 @@ because the bugs taught me more than the features did.
   </tr>
 </table>
 
-## Day to day
+### `$ cat stack.txt`
 
 `Python` `SQL` `Linux` `Docker` `Nginx` `Git` `REST / WebSocket APIs` `FastAPI` `Flask` `TypeScript` `React`
 
-**Languages:** Ukrainian · Russian · English (C1) · German (B1)
+### `$ ./contact`
 
 <a href="https://www.linkedin.com/in/systemfailur3"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-Ivan_Sazoniuk-0A66C2?logo=linkedin&logoColor=white"></a>
+
+What I build next: [roadmap](https://github.com/users/systemfailur3/projects/2)
