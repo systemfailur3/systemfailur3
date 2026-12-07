@@ -14,8 +14,8 @@
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/v3/stack-dark.png">
-  <img src="assets/v3/stack-light.png" alt="Stack. Languages: Python, TypeScript, JavaScript, Bash, SQL. Backend: FastAPI, Flask, SQLite, SQLAlchemy, WebSocket. Apps: React, Electron, OpenCV, Playwright, Telegram bots. Ops: Linux, Docker, Nginx, Git, GitHub Actions." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/v3/stack-icons-dark.png">
+  <img src="assets/v3/stack-icons-light.png" alt="Stack. Languages: Python, TypeScript, JavaScript, Bash. Backend: FastAPI, Flask, SQLite. Apps: React, Electron, Vite, Tailwind, OpenCV. Ops: Linux, Docker, Nginx, Git, GitHub Actions. Also SQLAlchemy, Playwright, Telegram Bot API, WebSocket, pytest, SQL." width="100%">
 </picture>
 
 <picture>
@@ -132,3 +132,5 @@ Email is the quickest: ivan.sazoniuk@gmail.com. You can also message me on Linke
 
 <a href="mailto:ivan.sazoniuk@gmail.com"><img alt="Email" src="https://img.shields.io/badge/Email-ivan.sazoniuk%40gmail.com-1a7f64?style=for-the-badge&logo=gmail&logoColor=white"></a>
 <a href="https://www.linkedin.com/in/systemfailur3"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-systemfailur3-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white"></a>
+
+<sub>Tool icons from <a href="https://github.com/tandpfun/skill-icons">skill-icons</a> (MIT).</sub>
