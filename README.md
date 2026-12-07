@@ -1,11 +1,11 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/pulpie-hero-dark.gif">
-  <img src="assets/pulpie-hero-light.gif" alt="Ivan Sazoniuk, Technical Application Support. Europe, open to remote. English C1, German B1. Pulpie the slime wakes up, then idles with a bug floating inside." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.gif">
+  <img src="assets/banner-light.gif" alt="Ivan Sazoniuk, Technical Application Support. Europe, open to remote. English C1, German B1. Pulpie, a pixel slime with glasses, wakes up and idles." width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/whatido-dark.png">
-  <img src="assets/whatido-light.png" alt="What I do: find the cause, automate routine, build small tools, write it down." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/intro-dark.png">
+  <img src="assets/intro-light.png" alt="Hi, I'm Ivan. I worked in IT support from 2023 to 2025 and since then build tools for clients and for myself. Looking for a remote technical or application support role. Europe, open to remote. English C1, German B1, Ukrainian, Russian. ivan.sazoniuk@gmail.com" width="100%">
 </picture>
 
 <picture>
@@ -23,7 +23,7 @@
   <img src="assets/h-projects-light.png" alt="Projects" width="100%">
 </picture>
 
-Every project started from a real problem. Click a card for the code, or open the notes under it.
+Click a card to open the code. The notes under each card explain how it works.
 
 <br>
 
@@ -35,7 +35,7 @@ Every project started from a real problem. Click a card for the code, or open th
 </a>
 
 <details>
-<summary><b>How Ally works</b> · routing, failover, and the localhost hole</summary>
+<summary><b>How Ally works</b></summary>
 <br>
 
 - Each message is classified first: code or a long question goes to the strongest model, small talk to the fastest.
@@ -56,7 +56,7 @@ Every project started from a real problem. Click a card for the code, or open th
 </a>
 
 <details>
-<summary><b>How OctoVision works</b> · and why "success" can be a lie</summary>
+<summary><b>How OctoVision works</b></summary>
 <br>
 
 <img src="https://raw.githubusercontent.com/systemfailur3/octovision/main/docs/demo.gif" alt="OctoVision demo run" width="100%">
@@ -78,7 +78,7 @@ Every project started from a real problem. Click a card for the code, or open th
 </a>
 
 <details>
-<summary><b>How KENNYLAB works</b> · a shop that never leaves Telegram</summary>
+<summary><b>How KENNYLAB works</b></summary>
 <br>
 
 - Producers add beats through bot commands; buyers browse, listen and pay inside a Mini App.
@@ -98,7 +98,7 @@ Every project started from a real problem. Click a card for the code, or open th
 </a>
 
 <details>
-<summary><b>How Library Desk works</b> · the last copy problem</summary>
+<summary><b>How Library Desk works</b></summary>
 <br>
 
 - Checking "is a copy free?" and then writing the loan in a second query lets two readers take the same last copy. The loan is one guarded statement: `UPDATE … WHERE copies_available > 0`, then the row count decides.
@@ -128,10 +128,7 @@ What I build next is on the [roadmap](https://github.com/users/systemfailur3/pro
   <img src="assets/h-contact-light.png" alt="Contact" width="100%">
 </picture>
 
-Got a question, a job, or a bug that won't go away? **[Open a ticket](https://github.com/systemfailur3/systemfailur3/issues/new?template=say-hi.yml)** and I'll pick it up, or write to ivan.sazoniuk@gmail.com.
-
-I speak English (C1), German (B1), Ukrainian and Russian.
-
+Email is the quickest: ivan.sazoniuk@gmail.com. You can also message me on LinkedIn, or [open an issue](https://github.com/systemfailur3/systemfailur3/issues/new?template=say-hi.yml) in this repo.
 
 <a href="mailto:ivan.sazoniuk@gmail.com"><img alt="Email" src="https://img.shields.io/badge/Email-ivan.sazoniuk%40gmail.com-1a7f64?style=for-the-badge&logo=gmail&logoColor=white"></a>
 <a href="https://www.linkedin.com/in/systemfailur3"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-systemfailur3-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white"></a>

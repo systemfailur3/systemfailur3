@@ -25,7 +25,7 @@ THEMES = {
 }
 LANG = {"Python": "#3572A5", "TypeScript": "#3178c6", "JavaScript": "#f1e05a", "Go": "#00ADD8",
         "Rust": "#dea584", "Java": "#b07219", "C#": "#178600"}
-SANS = "VT,ui-monospace,monospace"
+SANS = "Dep,ui-monospace,monospace"
 MONO = "Silk,ui-monospace,monospace"
 HEAD = "Pixelify,ui-monospace,monospace"
 
@@ -33,7 +33,7 @@ HEAD = "Pixelify,ui-monospace,monospace"
 def fonts():
     import base64
     out = []
-    for fam, f in [("Pixelify", "pixelify-sans-latin-700-normal.woff2"), ("Silk", "silkscreen-latin-400-normal.woff2"), ("VT", "vt323-latin-400-normal.woff2")]:
+    for fam, f in [("Pixelify", "pixelify-sans-latin-700-normal.woff2"), ("Silk", "silkscreen-latin-400-normal.woff2"), ("Dep", "departure-mono-latin-400-normal.woff2")]:
         data = base64.b64encode((ASSETS / "fonts" / f).read_bytes()).decode()
         out.append(f"@font-face{{font-family:{fam};src:url(data:font/woff2;base64,{data}) format('woff2')}}")
     return "<style>" + "".join(out) + "</style>"
@@ -155,7 +155,7 @@ def about(m, T):
         ("approach", "logs first, then the fix, then the write-up"),
     ]
     x = 320
-    out = [f'<text x="{x}" y="82" font-family="{SANS}" font-size="22" font-weight="600" fill="{T['ink']}">Ivan Sazoniuk</text>',
+    out = [f'<text x="{x}" y="82" font-family="{SANS}" font-size="17" font-weight="600" fill="{T['ink']}">Ivan Sazoniuk</text>',
            f'<text x="{x}" y="104" font-family="{MONO}" font-size="13" fill="{T['dim']}">@systemfailur3</text>',
            f'<line x1="{x}" y1="120" x2="870" y2="120" stroke="{T['line']}"/>']
     for i, (k, v) in enumerate(rows):
@@ -168,22 +168,22 @@ def about(m, T):
 
 def activity(m, T):
     total = sum(v for _, v in m["langs"]) or 1
-    figs = [(str(m["commits"]), "commits, last 12 months"), (str(m["repos"]), "public projects"),
+    figs = [(str(m["commits"]), "commits, 12 months"), (str(m["repos"]), "public projects"),
             (m["last"], "last commit")]
     out = []
     for i, (big, label) in enumerate(figs):
         x = 28 + i * 290
         out.append(f'<path d="{notch(x, 62, 270, 96, 5)}" fill="{T['line']}"/><path d="{notch(x + 3, 65, 264, 90, 3)}" fill="{T['panel']}"/>'
                    f'<text x="{x + 20}" y="110" font-family="{HEAD}" font-size="44" fill="{T['accent']}">{escape(big)}</text>'
-                   f'<text x="{x + 20}" y="138" font-family="{SANS}" font-size="22" fill="{T['dim']}">{escape(label)}</text>')
+                   f'<text x="{x + 20}" y="138" font-family="{SANS}" font-size="17" fill="{T['dim']}">{escape(label)}</text>')
     out.append(f'<text x="28" y="196" font-family="{HEAD}" font-size="22" fill="{T['ink']}">Recent commits</text>')
     for i, (when, repo, msg) in enumerate(m["recent"][:4]):
         y = 230 + i * 32
-        msg = msg if len(msg) <= 21 else msg[:20] + "…"
+        msg = msg if len(msg) <= 24 else msg[:23] + "…"
         out.append(f'<rect x="29" y="{y - 11}" width="10" height="10" fill="none" stroke="{T['dim']}" stroke-width="2"/>'
-                   f'<text x="50" y="{y}" font-family="{SANS}" font-size="22" fill="{T['repo']}">{escape(repo)}</text>'
-                   f'<text x="192" y="{y}" font-family="{SANS}" font-size="22" fill="{T['ink']}">{escape(msg)}</text>'
-                   f'<text x="520" y="{y}" text-anchor="end" font-family="{SANS}" font-size="20" fill="{T['dim']}">{escape(when)}</text>')
+                   f'<text x="50" y="{y}" font-family="{SANS}" font-size="17" fill="{T['repo']}">{escape(repo)}</text>'
+                   f'<text x="204" y="{y}" font-family="{SANS}" font-size="17" fill="{T['ink']}">{escape(msg)}</text>'
+                   f'<text x="520" y="{y}" text-anchor="end" font-family="{SANS}" font-size="15" fill="{T['dim']}">{escape(when)}</text>')
     lx, lw = 578, 294
     out.append(f'<line x1="552" y1="176" x2="552" y2="336" stroke="{T['line']}"/>')
     out.append(f'<text x="{lx}" y="196" font-family="{HEAD}" font-size="22" fill="{T['ink']}">Languages</text>')
@@ -197,8 +197,8 @@ def activity(m, T):
     for i, (k, v) in enumerate(m["langs"][:3]):
         y = 260 + i * 30
         out.append(f'<rect x="{lx}" y="{y - 12}" width="12" height="12" fill="{LANG.get(k, T['dim'])}"/>'
-                   f'<text x="{lx + 20}" y="{y}" font-family="{SANS}" font-size="22" fill="{T['ink']}">{escape(k)}</text>'
-                   f'<text x="{lx + lw}" y="{y}" text-anchor="end" font-family="{SANS}" font-size="22" fill="{T['dim']}">{v * 100 / total:.0f}%</text>')
+                   f'<text x="{lx + 20}" y="{y}" font-family="{SANS}" font-size="17" fill="{T['ink']}">{escape(k)}</text>'
+                   f'<text x="{lx + lw}" y="{y}" text-anchor="end" font-family="{SANS}" font-size="17" fill="{T['dim']}">{v * 100 / total:.0f}%</text>')
     out.append(f'<text x="872" y="352" text-anchor="end" font-family="{MONO}" font-size="11" fill="{T['dim']}">updated daily · {m["date"]}</text>')
     return card(T, 900, 370, "activity", "\n".join(out))
 
