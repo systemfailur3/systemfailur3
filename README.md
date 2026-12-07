@@ -1,26 +1,26 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner2-dark.gif">
-  <img src="assets/banner2-light.gif" alt="Ivan Sazoniuk, Technical Application Support. Europe, open to remote. English C1, German B1. Pulpie, a pixel slime with glasses, wakes up and idles." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/v3/banner-dark.gif">
+  <img src="assets/v3/banner-light.gif" alt="Ivan Sazoniuk, Technical Application Support. Europe, open to remote. English C1, German B1. Pulpie, a pixel slime with glasses, wakes up and idles." width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/intro-dark.png">
-  <img src="assets/intro-light.png" alt="Hi, I'm Ivan. I worked in IT support from 2023 to 2025 and since then build tools for clients and for myself. Looking for a remote technical or application support role. Europe, open to remote. English C1, German B1, Ukrainian, Russian. ivan.sazoniuk@gmail.com" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/v3/intro-dark.png">
+  <img src="assets/v3/intro-light.png" alt="Hi, I'm Ivan. I worked in IT support from 2023 to 2025 and since then build tools for clients and for myself. Looking for a remote technical or application support role. Europe, open to remote. English C1, German B1, Ukrainian, Russian. ivan.sazoniuk@gmail.com" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/h-stack-dark.png">
-  <img src="assets/h-stack-light.png" alt="What I work with" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/v3/h-stack-dark.png">
+  <img src="assets/v3/h-stack-light.png" alt="What I work with" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.png">
-  <img src="assets/stack-light.png" alt="Stack. Languages: Python, TypeScript, JavaScript, Bash, SQL. Backend: FastAPI, Flask, SQLite, SQLAlchemy, WebSocket. Apps: React, Electron, OpenCV, Playwright, Telegram bots. Ops: Linux, Docker, Nginx, Git, GitHub Actions." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/v3/stack-dark.png">
+  <img src="assets/v3/stack-light.png" alt="Stack. Languages: Python, TypeScript, JavaScript, Bash, SQL. Backend: FastAPI, Flask, SQLite, SQLAlchemy, WebSocket. Apps: React, Electron, OpenCV, Playwright, Telegram bots. Ops: Linux, Docker, Nginx, Git, GitHub Actions." width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/h-projects-dark.png">
-  <img src="assets/h-projects-light.png" alt="Projects" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/v3/h-projects-dark.png">
+  <img src="assets/v3/h-projects-light.png" alt="Projects" width="100%">
 </picture>
 
 Click a card to open the code. The notes under each card explain how it works.
@@ -29,8 +29,8 @@ Click a card to open the code. The notes under each card explain how it works.
 
 <a href="https://github.com/systemfailur3/ally">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/card-ally-dark.png">
-  <img src="assets/card-ally-light.png" alt="Ally: desktop assistant with model failover and a locked-down local API" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/v3/card-ally-dark.png">
+  <img src="assets/v3/card-ally-light.png" alt="Ally: desktop assistant with model failover and a locked-down local API" width="100%">
 </picture>
 </a>
 
@@ -50,8 +50,8 @@ Click a card to open the code. The notes under each card explain how it works.
 
 <a href="https://github.com/systemfailur3/octovision">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/card-octovision-dark.png">
-  <img src="assets/card-octovision-light.png" alt="OctoVision: UI automation by pixels with a brightness guard" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/v3/card-octovision-dark.png">
+  <img src="assets/v3/card-octovision-light.png" alt="OctoVision: UI automation by pixels with a brightness guard" width="100%">
 </picture>
 </a>
 
@@ -72,8 +72,8 @@ Click a card to open the code. The notes under each card explain how it works.
 
 <a href="https://github.com/systemfailur3/kennylab">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/card-kennylab-dark.png">
-  <img src="assets/card-kennylab-light.png" alt="KENNYLAB: beat store inside a Telegram Mini App" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/v3/card-kennylab-dark.png">
+  <img src="assets/v3/card-kennylab-light.png" alt="KENNYLAB: beat store inside a Telegram Mini App" width="100%">
 </picture>
 </a>
 
@@ -92,8 +92,8 @@ Click a card to open the code. The notes under each card explain how it works.
 
 <a href="https://github.com/systemfailur3/library-desk">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/card-library-desk-dark.png">
-  <img src="assets/card-library-desk-light.png" alt="Library Desk: loans with a fair reservation queue" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/v3/card-library-desk-dark.png">
+  <img src="assets/v3/card-library-desk-light.png" alt="Library Desk: loans with a fair reservation queue" width="100%">
 </picture>
 </a>
 
@@ -110,8 +110,8 @@ Click a card to open the code. The notes under each card explain how it works.
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/h-activity-dark.png">
-  <img src="assets/h-activity-light.png" alt="Activity" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/v3/h-activity-dark.png">
+  <img src="assets/v3/h-activity-light.png" alt="Activity" width="100%">
 </picture>
 
 <picture>
@@ -124,8 +124,8 @@ What I build next is on the [roadmap](https://github.com/users/systemfailur3/pro
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/h-contact-dark.png">
-  <img src="assets/h-contact-light.png" alt="Contact" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/v3/h-contact-dark.png">
+  <img src="assets/v3/h-contact-light.png" alt="Contact" width="100%">
 </picture>
 
 Email is the quickest: ivan.sazoniuk@gmail.com. You can also message me on LinkedIn, or [open an issue](https://github.com/systemfailur3/systemfailur3/issues/new?template=say-hi.yml) in this repo.

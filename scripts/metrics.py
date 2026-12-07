@@ -27,13 +27,13 @@ LANG = {"Python": "#3572A5", "TypeScript": "#3178c6", "JavaScript": "#f1e05a", "
         "Rust": "#dea584", "Java": "#b07219", "C#": "#178600"}
 SANS = "JB,ui-monospace,monospace"
 MONO = "JB,ui-monospace,monospace"
-HEAD = "JBB,ui-monospace,monospace"
+HEAD = "Dep,ui-monospace,monospace"
 
 
 def fonts():
     import base64
     out = []
-    for fam, f in [("JBB", "jetbrains-mono-latin-700-normal.woff2"), ("JB", "jetbrains-mono-latin-400-normal.woff2")]:
+    for fam, f in [("Dep", "departure-mono-latin-400-normal.woff2"), ("JB", "jetbrains-mono-latin-400-normal.woff2")]:
         data = base64.b64encode((ASSETS / "fonts" / f).read_bytes()).decode()
         out.append(f"@font-face{{font-family:{fam};src:url(data:font/woff2;base64,{data}) format('woff2')}}")
     return "<style>" + "".join(out) + "</style>"
