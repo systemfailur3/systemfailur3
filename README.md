@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.gif">
-  <img src="assets/hero-light.gif" alt="Ivan Sazoniuk, Technical Application Support. Europe, open to remote. English C1, German B1. Pulpie the slime wakes up, then idles with a bug floating inside." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/pulpie-hero-dark.gif">
+  <img src="assets/pulpie-hero-light.gif" alt="Ivan Sazoniuk, Technical Application Support. Europe, open to remote. English C1, German B1. Pulpie the slime wakes up, then idles with a bug floating inside." width="100%">
 </picture>
 
 <picture>
