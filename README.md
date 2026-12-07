@@ -1,12 +1,42 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.gif">
-  <img src="assets/hero-light.gif" alt="Ivan Sazoniuk, Technical Application Support. Europe, open to remote. English C1, German B1. Pulpie the slime eats a bug." width="100%">
+  <img src="assets/hero-light.gif" alt="Ivan Sazoniuk, Technical Application Support. Europe, open to remote. English C1, German B1. Pulpie the slime wakes up, then idles with a bug floating inside." width="100%">
 </picture>
 
-<br>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/whatido-dark.png">
+  <img src="assets/whatido-light.png" alt="What I do: find the cause, automate routine, build small tools, write it down." width="100%">
+</picture>
 
-I work where software meets the people using it. I build small tools with tests, and every project
-below started from a real problem. Open a project's notes to see how it works and what broke on the way.
+### What I work with
+
+<b>Languages</b><br>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?perline=12&i=py,ts,js,bash&theme=dark">
+  <img src="https://skillicons.dev/icons?perline=12&i=py,ts,js,bash&theme=light" alt="Languages: py, ts, js, bash">
+</picture>
+
+<b>Backend and data</b><br>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?perline=12&i=fastapi,flask,sqlite,postgres&theme=dark">
+  <img src="https://skillicons.dev/icons?perline=12&i=fastapi,flask,sqlite,postgres&theme=light" alt="Backend and data: fastapi, flask, sqlite, postgres">
+</picture>
+
+<b>Desktop, web and automation</b><br>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?perline=12&i=react,electron,vite,tailwind,opencv&theme=dark">
+  <img src="https://skillicons.dev/icons?perline=12&i=react,electron,vite,tailwind,opencv&theme=light" alt="Desktop, web and automation: react, electron, vite, tailwind, opencv">
+</picture>
+
+<b>Ops and tools</b><br>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?perline=12&i=linux,docker,nginx,git,githubactions&theme=dark">
+  <img src="https://skillicons.dev/icons?perline=12&i=linux,docker,nginx,git,githubactions&theme=light" alt="Ops and tools: linux, docker, nginx, git, githubactions">
+</picture>
+
+### Projects
+
+Every project started from a real problem. Click a card for the code, or open the notes under it.
 
 <br>
 
@@ -101,7 +131,10 @@ What I build next is on the [roadmap](https://github.com/users/systemfailur3/pro
 
 <br>
 
-**Contact** · ivan.sazoniuk@gmail.com · Europe, open to remote
+### Contact
+
+Got a question, a job, or a bug that won't go away? **[Open a ticket](https://github.com/systemfailur3/systemfailur3/issues/new?template=say-hi.yml)** and I'll pick it up, or write to ivan.sazoniuk@gmail.com.
+
 
 <a href="mailto:ivan.sazoniuk@gmail.com"><img alt="Email" src="https://img.shields.io/badge/Email-ivan.sazoniuk%40gmail.com-1a7f64?style=for-the-badge&logo=gmail&logoColor=white"></a>
 <a href="https://www.linkedin.com/in/systemfailur3"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-systemfailur3-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white"></a>

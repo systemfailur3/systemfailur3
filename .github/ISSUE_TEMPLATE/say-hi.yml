@@ -1,0 +1,23 @@
+name: Open a ticket
+description: Say hi, ask about a project, or bring a problem you want a second pair of eyes on.
+title: "[ticket] "
+labels: ["hello"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it about?
+      options:
+        - Just saying hi
+        - A question about one of the projects
+        - A job or a collaboration
+        - A bug you want help with
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: The more context, the faster the fix. Logs welcome.
+    validations:
+      required: true
