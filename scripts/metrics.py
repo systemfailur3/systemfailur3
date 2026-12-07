@@ -25,8 +25,22 @@ THEMES = {
 }
 LANG = {"Python": "#3572A5", "TypeScript": "#3178c6", "JavaScript": "#f1e05a", "Go": "#00ADD8",
         "Rust": "#dea584", "Java": "#b07219", "C#": "#178600"}
-SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
-MONO = "ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace"
+SANS = "VT,ui-monospace,monospace"
+MONO = "Silk,ui-monospace,monospace"
+HEAD = "Pixelify,ui-monospace,monospace"
+
+
+def fonts():
+    import base64
+    out = []
+    for fam, f in [("Pixelify", "pixelify-sans-latin-700-normal.woff2"), ("Silk", "silkscreen-latin-400-normal.woff2"), ("VT", "vt323-latin-400-normal.woff2")]:
+        data = base64.b64encode((ASSETS / "fonts" / f).read_bytes()).decode()
+        out.append(f"@font-face{{font-family:{fam};src:url(data:font/woff2;base64,{data}) format('woff2')}}")
+    return "<style>" + "".join(out) + "</style>"
+
+
+def notch(x, y, w, h, n=6):
+    return (f"M{x + n} {y}H{x + w - n}V{y + n}H{x + w}V{y + h - n}H{x + w - n}V{y + h}H{x + n}V{y + h - n}H{x}V{y + n}H{x + n}Z")
 
 
 def get(path):
@@ -94,12 +108,15 @@ def ago(delta):
     return f"{m // 1440}d ago"
 
 def card(T, w, h, title, body):
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(title)}">
-  <rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="8" fill="{T['bg']}" stroke="{T['line']}"/>
-  <path d="M.5 40.5 V8.5 a8 8 0 0 1 8 -8 H{w - 8.5} a8 8 0 0 1 8 8 V40.5z" fill="{T['panel']}"/>
-  <line x1="0" y1="40.5" x2="{w}" y2="40.5" stroke="{T['line']}"/>
-  <circle cx="22" cy="20.5" r="5" fill="{T['line']}"/><circle cx="38" cy="20.5" r="5" fill="{T['line']}"/><circle cx="54" cy="20.5" r="5" fill="{T['line']}"/>
-  <text x="74" y="25" font-family="{MONO}" font-size="13" fill="{T['dim']}">{escape(title)}</text>
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(title)}" shape-rendering="crispEdges">
+  {fonts()}
+  <path d="{notch(6, 6, w - 6, h - 6)}" fill="{T['line']}" opacity=".6"/>
+  <path d="{notch(0, 0, w - 6, h - 6)}" fill="{T['line']}"/>
+  <path d="{notch(3, 3, w - 12, h - 12, 4)}" fill="{T['bg']}"/>
+  <rect x="3" y="9" width="{w - 12}" height="34" fill="{T['panel']}"/>
+  <rect x="3" y="43" width="{w - 12}" height="3" fill="{T['line']}"/>
+  <rect x="20" y="20" width="10" height="10" fill="{T['line']}"/><rect x="36" y="20" width="10" height="10" fill="{T['line']}"/><rect x="52" y="20" width="10" height="10" fill="{T['line']}"/>
+  <text x="76" y="31" font-family="{MONO}" font-size="14" fill="{T['dim']}">{escape(title)}</text>
 {body}
 </svg>
 '''
@@ -156,33 +173,33 @@ def activity(m, T):
     out = []
     for i, (big, label) in enumerate(figs):
         x = 28 + i * 290
-        out.append(f'<rect x="{x}" y="60" width="270" height="96" rx="10" fill="{T['panel']}" stroke="{T['line']}"/>'
-                   f'<text x="{x + 20}" y="110" font-family="{SANS}" font-size="38" font-weight="700" fill="{T['accent']}">{escape(big)}</text>'
-                   f'<text x="{x + 20}" y="138" font-family="{SANS}" font-size="15" fill="{T['dim']}">{escape(label)}</text>')
-    out.append(f'<text x="28" y="196" font-family="{SANS}" font-size="18" font-weight="600" fill="{T['ink']}">Recent commits</text>')
+        out.append(f'<path d="{notch(x, 62, 270, 96, 5)}" fill="{T['line']}"/><path d="{notch(x + 3, 65, 264, 90, 3)}" fill="{T['panel']}"/>'
+                   f'<text x="{x + 20}" y="110" font-family="{HEAD}" font-size="44" fill="{T['accent']}">{escape(big)}</text>'
+                   f'<text x="{x + 20}" y="138" font-family="{SANS}" font-size="22" fill="{T['dim']}">{escape(label)}</text>')
+    out.append(f'<text x="28" y="196" font-family="{HEAD}" font-size="22" fill="{T['ink']}">Recent commits</text>')
     for i, (when, repo, msg) in enumerate(m["recent"][:4]):
         y = 230 + i * 32
-        msg = msg if len(msg) <= 26 else msg[:25] + "…"
-        out.append(f'<circle cx="34" cy="{y - 5}" r="5" fill="none" stroke="{T['dim']}" stroke-width="2"/>'
-                   f'<text x="50" y="{y}" font-family="{SANS}" font-size="16" fill="{T['repo']}" font-weight="600">{escape(repo)}</text>'
-                   f'<text x="170" y="{y}" font-family="{SANS}" font-size="16" fill="{T['ink']}">{escape(msg)}</text>'
-                   f'<text x="520" y="{y}" text-anchor="end" font-family="{SANS}" font-size="14" fill="{T['dim']}">{escape(when)}</text>')
+        msg = msg if len(msg) <= 21 else msg[:20] + "…"
+        out.append(f'<rect x="29" y="{y - 11}" width="10" height="10" fill="none" stroke="{T['dim']}" stroke-width="2"/>'
+                   f'<text x="50" y="{y}" font-family="{SANS}" font-size="22" fill="{T['repo']}">{escape(repo)}</text>'
+                   f'<text x="192" y="{y}" font-family="{SANS}" font-size="22" fill="{T['ink']}">{escape(msg)}</text>'
+                   f'<text x="520" y="{y}" text-anchor="end" font-family="{SANS}" font-size="20" fill="{T['dim']}">{escape(when)}</text>')
     lx, lw = 578, 294
     out.append(f'<line x1="552" y1="176" x2="552" y2="336" stroke="{T['line']}"/>')
-    out.append(f'<text x="{lx}" y="196" font-family="{SANS}" font-size="18" font-weight="600" fill="{T['ink']}">Languages</text>')
-    out.append(f'<clipPath id="bar"><rect x="{lx}" y="214" width="{lw}" height="10" rx="5"/></clipPath><g clip-path="url(#bar)">')
+    out.append(f'<text x="{lx}" y="196" font-family="{HEAD}" font-size="22" fill="{T['ink']}">Languages</text>')
+    out.append(f'<clipPath id="bar"><rect x="{lx}" y="214" width="{lw}" height="12"/></clipPath><g clip-path="url(#bar)">')
     cx = lx
     for k, v in m["langs"]:
         w = v / total * lw
-        out.append(f'<rect x="{cx:.1f}" y="214" width="{w + .5:.1f}" height="10" fill="{LANG.get(k, T['dim'])}"/>')
+        out.append(f'<rect x="{cx:.1f}" y="214" width="{w + .5:.1f}" height="12" fill="{LANG.get(k, T['dim'])}"/>')
         cx += w
     out.append('</g>')
     for i, (k, v) in enumerate(m["langs"][:3]):
         y = 260 + i * 30
-        out.append(f'<circle cx="{lx + 6}" cy="{y - 5}" r="6" fill="{LANG.get(k, T['dim'])}"/>'
-                   f'<text x="{lx + 20}" y="{y}" font-family="{SANS}" font-size="16" font-weight="600" fill="{T['ink']}">{escape(k)}</text>'
-                   f'<text x="{lx + lw}" y="{y}" text-anchor="end" font-family="{SANS}" font-size="16" fill="{T['dim']}">{v * 100 / total:.0f}%</text>')
-    out.append(f'<text x="872" y="352" text-anchor="end" font-family="{MONO}" font-size="12" fill="{T['dim']}">updated daily · {m["date"]}</text>')
+        out.append(f'<rect x="{lx}" y="{y - 12}" width="12" height="12" fill="{LANG.get(k, T['dim'])}"/>'
+                   f'<text x="{lx + 20}" y="{y}" font-family="{SANS}" font-size="22" fill="{T['ink']}">{escape(k)}</text>'
+                   f'<text x="{lx + lw}" y="{y}" text-anchor="end" font-family="{SANS}" font-size="22" fill="{T['dim']}">{v * 100 / total:.0f}%</text>')
+    out.append(f'<text x="872" y="352" text-anchor="end" font-family="{MONO}" font-size="11" fill="{T['dim']}">updated daily · {m["date"]}</text>')
     return card(T, 900, 370, "activity", "\n".join(out))
 
 

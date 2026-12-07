@@ -10,28 +10,9 @@
 
 ### What I work with
 
-<b>Languages</b><br>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?perline=12&i=py,ts,js,bash&theme=dark">
-  <img src="https://skillicons.dev/icons?perline=12&i=py,ts,js,bash&theme=light" alt="Languages: py, ts, js, bash">
-</picture>
-
-<b>Backend and data</b><br>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?perline=12&i=fastapi,flask,sqlite,postgres&theme=dark">
-  <img src="https://skillicons.dev/icons?perline=12&i=fastapi,flask,sqlite,postgres&theme=light" alt="Backend and data: fastapi, flask, sqlite, postgres">
-</picture>
-
-<b>Desktop, web and automation</b><br>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?perline=12&i=react,electron,vite,tailwind,opencv&theme=dark">
-  <img src="https://skillicons.dev/icons?perline=12&i=react,electron,vite,tailwind,opencv&theme=light" alt="Desktop, web and automation: react, electron, vite, tailwind, opencv">
-</picture>
-
-<b>Ops and tools</b><br>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?perline=12&i=linux,docker,nginx,git,githubactions&theme=dark">
-  <img src="https://skillicons.dev/icons?perline=12&i=linux,docker,nginx,git,githubactions&theme=light" alt="Ops and tools: linux, docker, nginx, git, githubactions">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.png">
+  <img src="assets/stack-light.png" alt="Stack. Languages: Python, TypeScript, JavaScript, Bash, SQL. Backend: FastAPI, Flask, SQLite, SQLAlchemy, WebSocket. Apps: React, Electron, OpenCV, Playwright, Telegram bots. Ops: Linux, Docker, Nginx, Git, GitHub Actions." width="100%">
 </picture>
 
 ### Projects
@@ -134,6 +115,8 @@ What I build next is on the [roadmap](https://github.com/users/systemfailur3/pro
 ### Contact
 
 Got a question, a job, or a bug that won't go away? **[Open a ticket](https://github.com/systemfailur3/systemfailur3/issues/new?template=say-hi.yml)** and I'll pick it up, or write to ivan.sazoniuk@gmail.com.
+
+I speak English (C1), German (B1), Ukrainian and Russian.
 
 
 <a href="mailto:ivan.sazoniuk@gmail.com"><img alt="Email" src="https://img.shields.io/badge/Email-ivan.sazoniuk%40gmail.com-1a7f64?style=for-the-badge&logo=gmail&logoColor=white"></a>
