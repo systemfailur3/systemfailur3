@@ -74,9 +74,15 @@ def collect():
         "commits": total,
         "langs": langs.most_common(5),
         "weeks": [weeks.get(i, 0) for i in range(25, -1, -1)],
-        "recent": [(ago(now - d), n, msg) for d, n, msg in sorted(recent, reverse=True)[:5]],
+        "recent": [(f"{d:%b} {d.day}", n, msg) for d, n, msg in sorted(recent, reverse=True)[:5]],
         "date": now.strftime("%Y-%m-%d"),
+        "last": days_ago(now - max(d for d, _, _ in recent)) if recent else "-",
     }
+
+
+def days_ago(delta):
+    d = delta.days
+    return "today" if d == 0 else "yesterday" if d == 1 else f"{d} days ago"
 
 
 def ago(delta):
@@ -144,36 +150,44 @@ def about(m, T):
 
 
 def activity(m, T):
-    out = [f'<text x="24" y="72" font-family="{SANS}" font-size="14" font-weight="600" fill="{T['ink']}">Recent commits</text>']
-    for i, (when, repo, msg) in enumerate(m["recent"]):
-        y = 102 + i * 26
-        msg = msg if len(msg) <= 34 else msg[:33] + "…"
-        out.append(f'<circle cx="30" cy="{y - 4}" r="4" fill="none" stroke="{T['dim']}" stroke-width="1.5"/>'
-                   f'<text x="44" y="{y}" font-family="{SANS}" font-size="13" fill="{T['repo']}" font-weight="600">{escape(repo)}</text>'
-                   f'<text x="148" y="{y}" font-family="{SANS}" font-size="13" fill="{T['ink']}">{escape(msg)}</text>'
-                   f'<text x="530" y="{y}" text-anchor="end" font-family="{SANS}" font-size="12" fill="{T['dim']}">{escape(when)}</text>')
     total = sum(v for _, v in m["langs"]) or 1
-    lx, lw = 570, 306
-    out.append(f'<line x1="550" y1="56" x2="550" y2="214" stroke="{T['line']}"/>')
-    out.append(f'<text x="{lx}" y="72" font-family="{SANS}" font-size="14" font-weight="600" fill="{T['ink']}">Languages</text>')
-    out.append(f'<clipPath id="bar"><rect x="{lx}" y="88" width="{lw}" height="8" rx="4"/></clipPath><g clip-path="url(#bar)">')
+    figs = [(str(m["commits"]), "commits, last 12 months"), (str(m["repos"]), "public projects"),
+            (m["last"], "last commit")]
+    out = []
+    for i, (big, label) in enumerate(figs):
+        x = 28 + i * 290
+        out.append(f'<rect x="{x}" y="60" width="270" height="96" rx="10" fill="{T['panel']}" stroke="{T['line']}"/>'
+                   f'<text x="{x + 20}" y="110" font-family="{SANS}" font-size="38" font-weight="700" fill="{T['accent']}">{escape(big)}</text>'
+                   f'<text x="{x + 20}" y="138" font-family="{SANS}" font-size="15" fill="{T['dim']}">{escape(label)}</text>')
+    out.append(f'<text x="28" y="196" font-family="{SANS}" font-size="18" font-weight="600" fill="{T['ink']}">Recent commits</text>')
+    for i, (when, repo, msg) in enumerate(m["recent"][:4]):
+        y = 230 + i * 32
+        msg = msg if len(msg) <= 26 else msg[:25] + "…"
+        out.append(f'<circle cx="34" cy="{y - 5}" r="5" fill="none" stroke="{T['dim']}" stroke-width="2"/>'
+                   f'<text x="50" y="{y}" font-family="{SANS}" font-size="16" fill="{T['repo']}" font-weight="600">{escape(repo)}</text>'
+                   f'<text x="170" y="{y}" font-family="{SANS}" font-size="16" fill="{T['ink']}">{escape(msg)}</text>'
+                   f'<text x="520" y="{y}" text-anchor="end" font-family="{SANS}" font-size="14" fill="{T['dim']}">{escape(when)}</text>')
+    lx, lw = 578, 294
+    out.append(f'<line x1="552" y1="176" x2="552" y2="336" stroke="{T['line']}"/>')
+    out.append(f'<text x="{lx}" y="196" font-family="{SANS}" font-size="18" font-weight="600" fill="{T['ink']}">Languages</text>')
+    out.append(f'<clipPath id="bar"><rect x="{lx}" y="214" width="{lw}" height="10" rx="5"/></clipPath><g clip-path="url(#bar)">')
     cx = lx
     for k, v in m["langs"]:
         w = v / total * lw
-        out.append(f'<rect x="{cx:.1f}" y="88" width="{w + .5:.1f}" height="8" fill="{LANG.get(k, T['dim'])}"/>')
+        out.append(f'<rect x="{cx:.1f}" y="214" width="{w + .5:.1f}" height="10" fill="{LANG.get(k, T['dim'])}"/>')
         cx += w
     out.append('</g>')
-    for i, (k, v) in enumerate(m["langs"]):
-        y = 124 + i * 22
-        out.append(f'<circle cx="{lx + 5}" cy="{y - 4}" r="5" fill="{LANG.get(k, T['dim'])}"/>'
-                   f'<text x="{lx + 16}" y="{y}" font-family="{SANS}" font-size="13" font-weight="600" fill="{T['ink']}">{escape(k)}</text>'
-                   f'<text x="{lx + lw}" y="{y}" text-anchor="end" font-family="{SANS}" font-size="13" fill="{T['dim']}">{v * 100 / total:.1f}%</text>')
-    return card(T, 900, 240, "activity", "\n".join(out))
+    for i, (k, v) in enumerate(m["langs"][:3]):
+        y = 260 + i * 30
+        out.append(f'<circle cx="{lx + 6}" cy="{y - 5}" r="6" fill="{LANG.get(k, T['dim'])}"/>'
+                   f'<text x="{lx + 20}" y="{y}" font-family="{SANS}" font-size="16" font-weight="600" fill="{T['ink']}">{escape(k)}</text>'
+                   f'<text x="{lx + lw}" y="{y}" text-anchor="end" font-family="{SANS}" font-size="16" fill="{T['dim']}">{v * 100 / total:.0f}%</text>')
+    out.append(f'<text x="872" y="352" text-anchor="end" font-family="{MONO}" font-size="12" fill="{T['dim']}">updated daily · {m["date"]}</text>')
+    return card(T, 900, 370, "activity", "\n".join(out))
 
 
 if __name__ == "__main__":
     m = collect()
     for name, T in THEMES.items():
-        (ASSETS / f"about-{name}.svg").write_text(about(m, T), encoding="utf-8")
         (ASSETS / f"stats-{name}.svg").write_text(activity(m, T), encoding="utf-8")
     print(json.dumps({k: v for k, v in m.items() if k != "weeks"}))

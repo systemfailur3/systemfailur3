@@ -1,62 +1,107 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/about-dark.svg">
-  <img src="assets/about-light.svg" alt="Ivan Sazoniuk, technical application support. Europe, open to remote. English C1, German B1." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.gif">
+  <img src="assets/hero-light.gif" alt="Ivan Sazoniuk, Technical Application Support. Europe, open to remote. English C1, German B1. Pulpie the slime eats a bug." width="100%">
 </picture>
 
-I work where software meets the people using it: reproduce the bug, read the logs, find the cause,
-write it down so it doesn't happen twice.
+<br>
 
-## Projects
+I work where software meets the people using it. I build small tools with tests, and every project
+below started from a real problem. Open a project's notes to see how it works and what broke on the way.
 
-Each one started from a real problem. The READMEs explain the bug that taught me the most.
+<br>
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/systemfailur3/ally"><img src="https://raw.githubusercontent.com/systemfailur3/ally/main/docs/chat.png" alt="Ally"></a>
-      <h3><a href="https://github.com/systemfailur3/ally">Ally</a> <sub>desktop assistant</sub></h3>
-      <b>Problem:</b> one model goes down and the assistant goes down with it. And "localhost only" was not private: any open website could talk to it.<br>
-      <b>Solution:</b> per-message routing with failover and growing cooldowns; origin allow-list + per-install token; keys in the OS keychain.<br>
-      <sub>Electron · React · FastAPI · WebSocket · Ollama · 35 tests</sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/systemfailur3/octovision"><img src="https://raw.githubusercontent.com/systemfailur3/octovision/main/docs/demo.gif" alt="OctoVision"></a>
-      <h3><a href="https://github.com/systemfailur3/octovision">OctoVision</a> <sub>UI automation by pixels</sub></h3>
-      <b>Problem:</b> automate an app with no API and no access to its code. The bot "succeeded" while clicking a dark overlay.<br>
-      <b>Solution:</b> OpenCV template matching with a brightness guard, popup recovery, flows as JSON, a <code>check</code> command that shows what it sees.<br>
-      <sub>Python · OpenCV · Playwright · 17 tests</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/systemfailur3/kennylab"><img src="https://raw.githubusercontent.com/systemfailur3/kennylab/main/docs/screenshots/shop.png" alt="KENNYLAB" width="48%"> <img src="https://raw.githubusercontent.com/systemfailur3/kennylab/main/docs/screenshots/license.png" alt="KENNYLAB licenses" width="48%"></a>
-      <h3><a href="https://github.com/systemfailur3/kennylab">KENNYLAB</a> <sub>shop inside Telegram</sub></h3>
-      <b>Problem:</b> sell beats where the buyers already are, pay in crypto, deliver files and a license without manual work.<br>
-      <b>Solution:</b> bot + Mini App + FastAPI; prices from the server, signed webhooks, each order delivered exactly once.<br>
-      <sub>FastAPI · python-telegram-bot · SQLite · Nginx</sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/systemfailur3/library-desk"><img src="https://raw.githubusercontent.com/systemfailur3/library-desk/main/docs/screenshots/catalogue.png" alt="Library Desk"></a>
-      <h3><a href="https://github.com/systemfailur3/library-desk">Library Desk</a> <sub>loans and reservations</sub></h3>
-      <b>Problem:</b> two readers must never get the last copy, and the queue has to be fair.<br>
-      <b>Solution:</b> one guarded SQL update instead of check-then-write, a first-come queue that hands a returned copy to the next reader, JSON API and CLI.<br>
-      <sub>Flask · SQLAlchemy · Docker · GitHub Actions · 47 tests</sub>
-    </td>
-  </tr>
-</table>
+<a href="https://github.com/systemfailur3/ally">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/card-ally-dark.png">
+  <img src="assets/card-ally-light.png" alt="Ally: desktop assistant with model failover and a locked-down local API" width="100%">
+</picture>
+</a>
 
-## Activity
+<details>
+<summary><b>How Ally works</b> · routing, failover, and the localhost hole</summary>
+<br>
+
+- Each message is classified first: code or a long question goes to the strongest model, small talk to the fastest.
+- If a model fails before its first token, the next one answers and the reply says so. A failed model sits out a cooldown that grows (60 s, 120 s, 240 s), so the next messages don't wait for the same timeout.
+- The first version listened on `127.0.0.1` with `CORS: *`. Any website you opened could connect to the WebSocket and read the memory or swap API keys. Now the handshake checks the `Origin` and a per-install token that only the Electron app can read.
+- API keys live in the OS keychain, the microphone stops by itself after 60 s, and memory refuses text that looks like a prompt injection.
+- Runs without any model: `ALLY_TOKEN=demo python -m ally_core --demo`
+
+</details>
+
+<br>
+
+<a href="https://github.com/systemfailur3/octovision">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/card-octovision-dark.png">
+  <img src="assets/card-octovision-light.png" alt="OctoVision: UI automation by pixels with a brightness guard" width="100%">
+</picture>
+</a>
+
+<details>
+<summary><b>How OctoVision works</b> · and why "success" can be a lie</summary>
+<br>
+
+<img src="https://raw.githubusercontent.com/systemfailur3/octovision/main/docs/demo.gif" alt="OctoVision demo run" width="100%">
+
+- A flow is JSON: which button to find, where to look, how many retries, whether a step is optional or just an assertion.
+- `TM_CCOEFF_NORMED` normalises brightness away. When a modal darkens the page, the button behind it still scores 1.00 and a naive bot clicks the overlay. The matcher now rejects matches that are much darker than the template.
+- Between retries the runner clicks known "close" buttons, so a surprise popup doesn't end the run.
+- `python -m octovision --templates demo/templates check demo/flow.json screen.png --annotate out.png` shows what the bot sees before you trust it.
+
+</details>
+
+<br>
+
+<a href="https://github.com/systemfailur3/kennylab">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/card-kennylab-dark.png">
+  <img src="assets/card-kennylab-light.png" alt="KENNYLAB: beat store inside a Telegram Mini App" width="100%">
+</picture>
+</a>
+
+<details>
+<summary><b>How KENNYLAB works</b> · a shop that never leaves Telegram</summary>
+<br>
+
+- Producers add beats through bot commands; buyers browse, listen and pay inside a Mini App.
+- Covers, previews and license files stay in Telegram as `file_id`s. A small proxy streams previews and answers HTTP `Range`, so seeking in the player works.
+- After payment the buyer gets the files and a generated PDF license in the chat; admins get a sale report.
+- Deployed with systemd behind Nginx. Notes from running it, including the Telegram 409 conflict, are in `docs/ops`.
+
+</details>
+
+<br>
+
+<a href="https://github.com/systemfailur3/library-desk">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/card-library-desk-dark.png">
+  <img src="assets/card-library-desk-light.png" alt="Library Desk: loans with a fair reservation queue" width="100%">
+</picture>
+</a>
+
+<details>
+<summary><b>How Library Desk works</b> · the last copy problem</summary>
+<br>
+
+- Checking "is a copy free?" and then writing the loan in a second query lets two readers take the same last copy. The loan is one guarded statement: `UPDATE … WHERE copies_available > 0`, then the row count decides.
+- When a copy comes back and people are waiting, it is held for the first reader in line instead of going to whoever clicks first.
+- JSON API, an admin CLI (`flask mark-overdue` and friends), Docker image, CI on Python 3.11–3.13, 47 tests.
+
+</details>
+
+<br>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-  <img src="assets/stats-light.svg" alt="Recent commits and languages, updated daily" width="100%">
+  <img src="assets/stats-light.svg" alt="Activity: commits in the last 12 months, public projects, last commit, recent commits and languages. Updated daily." width="100%">
 </picture>
 
 What I build next is on the [roadmap](https://github.com/users/systemfailur3/projects/2).
 
-## Contact
+<br>
 
-<a href="mailto:ivan.sazoniuk@gmail.com"><img alt="Email" src="https://img.shields.io/badge/ivan.sazoniuk%40gmail.com-1a7f64?style=for-the-badge&logo=gmail&logoColor=white"></a>
+**Contact** · ivan.sazoniuk@gmail.com · Europe, open to remote
+
+<a href="mailto:ivan.sazoniuk@gmail.com"><img alt="Email" src="https://img.shields.io/badge/Email-ivan.sazoniuk%40gmail.com-1a7f64?style=for-the-badge&logo=gmail&logoColor=white"></a>
 <a href="https://www.linkedin.com/in/systemfailur3"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-systemfailur3-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white"></a>
-
-ivan.sazoniuk@gmail.com · Europe, open to remote
