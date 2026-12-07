@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.gif">
-  <img src="assets/banner-light.gif" alt="Ivan Sazoniuk, Technical Application Support. Europe, open to remote. English C1, German B1. Pulpie, a pixel slime with glasses, wakes up and idles." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner2-dark.gif">
+  <img src="assets/banner2-light.gif" alt="Ivan Sazoniuk, Technical Application Support. Europe, open to remote. English C1, German B1. Pulpie, a pixel slime with glasses, wakes up and idles." width="100%">
 </picture>
 
 <picture>

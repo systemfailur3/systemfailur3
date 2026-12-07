@@ -25,15 +25,15 @@ THEMES = {
 }
 LANG = {"Python": "#3572A5", "TypeScript": "#3178c6", "JavaScript": "#f1e05a", "Go": "#00ADD8",
         "Rust": "#dea584", "Java": "#b07219", "C#": "#178600"}
-SANS = "Dep,ui-monospace,monospace"
-MONO = "Silk,ui-monospace,monospace"
-HEAD = "Pixelify,ui-monospace,monospace"
+SANS = "JB,ui-monospace,monospace"
+MONO = "JB,ui-monospace,monospace"
+HEAD = "JBB,ui-monospace,monospace"
 
 
 def fonts():
     import base64
     out = []
-    for fam, f in [("Pixelify", "pixelify-sans-latin-700-normal.woff2"), ("Silk", "silkscreen-latin-400-normal.woff2"), ("Dep", "departure-mono-latin-400-normal.woff2")]:
+    for fam, f in [("JBB", "jetbrains-mono-latin-700-normal.woff2"), ("JB", "jetbrains-mono-latin-400-normal.woff2")]:
         data = base64.b64encode((ASSETS / "fonts" / f).read_bytes()).decode()
         out.append(f"@font-face{{font-family:{fam};src:url(data:font/woff2;base64,{data}) format('woff2')}}")
     return "<style>" + "".join(out) + "</style>"
@@ -116,7 +116,7 @@ def card(T, w, h, title, body):
   <rect x="3" y="9" width="{w - 12}" height="34" fill="{T['panel']}"/>
   <rect x="3" y="43" width="{w - 12}" height="3" fill="{T['line']}"/>
   <rect x="20" y="20" width="10" height="10" fill="{T['line']}"/><rect x="36" y="20" width="10" height="10" fill="{T['line']}"/><rect x="52" y="20" width="10" height="10" fill="{T['line']}"/>
-  <text x="76" y="31" font-family="{MONO}" font-size="14" fill="{T['dim']}">{escape(title)}</text>
+  <text x="76" y="31" font-family="{MONO}" font-size="14" fill="{T['dim']}">~/{escape(title)}</text>
 {body}
 </svg>
 '''
@@ -174,7 +174,7 @@ def activity(m, T):
     for i, (big, label) in enumerate(figs):
         x = 28 + i * 290
         out.append(f'<path d="{notch(x, 62, 270, 96, 5)}" fill="{T['line']}"/><path d="{notch(x + 3, 65, 264, 90, 3)}" fill="{T['panel']}"/>'
-                   f'<text x="{x + 20}" y="110" font-family="{HEAD}" font-size="44" fill="{T['accent']}">{escape(big)}</text>'
+                   f'<text x="{x + 20}" y="110" font-family="{HEAD}" font-size="40" fill="{T['accent']}">{escape(big)}</text>'
                    f'<text x="{x + 20}" y="138" font-family="{SANS}" font-size="17" fill="{T['dim']}">{escape(label)}</text>')
     out.append(f'<text x="28" y="196" font-family="{HEAD}" font-size="22" fill="{T['ink']}">Recent commits</text>')
     for i, (when, repo, msg) in enumerate(m["recent"][:4]):
