@@ -83,27 +83,29 @@ Click a card to open the code. The notes under each card explain how it works.
 
 - Producers add beats through bot commands; buyers browse, listen and pay inside a Mini App.
 - Covers, previews and license files stay in Telegram as `file_id`s. A small proxy streams previews and answers HTTP `Range`, so seeking in the player works.
-- After payment the buyer gets the files and a generated PDF license in the chat; admins get a sale report.
-- Deployed with systemd behind Nginx. Notes from running it, including the Telegram 409 conflict, are in `docs/ops`.
+- After payment the buyer gets the files and a generated PDF license in the chat; the owner gets a sale report.
+- Runs in Docker behind Caddy, configured through `.env`. `/health` checks the database, not just the process.
 
 </details>
 
 <br>
 
-<a href="https://github.com/systemfailur3/library-desk">
+<a href="https://github.com/systemfailur3/incident-lab">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/v3/card-library-desk-dark.png">
-  <img src="assets/v3/card-library-desk-light.png" alt="Library Desk: loans with a fair reservation queue" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/v3/card-incident-lab-dark.png">
+  <img src="assets/v3/card-incident-lab-light.png" alt="incident-lab: a small service with monitoring that I break on purpose and write runbooks for" width="100%">
 </picture>
 </a>
 
 <details>
-<summary><b>How Library Desk works</b></summary>
+<summary><b>How incident-lab works</b></summary>
 <br>
 
-- Checking "is a copy free?" and then writing the loan in a second query lets two readers take the same last copy. The loan is one guarded statement: `UPDATE … WHERE copies_available > 0`, then the row count decides.
-- When a copy comes back and people are waiting, it is held for the first reader in line instead of going to whoever clicks first.
-- JSON API, an admin CLI (`flask mark-overdue` and friends), Docker image, CI on Python 3.11–3.13, 47 tests.
+- FastAPI + PostgreSQL behind Nginx, Prometheus scrapes the app, Grafana shows request and error rates. All in docker compose.
+- I break one thing at a time (stop the db, kill a container, bad config), watch what the dashboards and logs show, fix it and write down how long it took.
+- First drill: with the db stopped users got 500s, but `/health` kept the app green. Now `/ready` runs `SELECT 1` and the Docker healthcheck uses it.
+- Found on the way: the nginx healthcheck had failed 86 times in a row because `localhost` resolved to IPv6 in alpine.
+- `ansible-playbook -i ansible/inventory.ini ansible/deploy.yml` brings it all up and fails if `/ready` or `/orders` don't answer. Runbooks are in `runbooks/`.
 
 </details>
 
