@@ -1,11 +1,11 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/v3/banner-dark.gif">
-  <img src="assets/v3/banner-light.gif" alt="Ivan Sazoniuk, Technical Application Support. Europe, open to remote. English C1, German B1. Pulpie, a pixel slime with glasses, wakes up and idles." width="100%">
+  <img src="assets/v3/banner-light.gif" alt="Ivan Sazoniuk, junior DevOps / infrastructure. Europe, open to remote. English C1, German B1. Pulpie, a pixel slime with glasses, wakes up and idles." width="100%">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/v3/intro-dark.png">
-  <img src="assets/v3/intro-light.png" alt="Hi, I'm Ivan. I worked in IT support from 2023 to 2025 and since then build tools for clients and for myself. Looking for a remote technical or application support role. Europe, open to remote. English C1, German B1, Ukrainian, Russian. ivan.sazoniuk@gmail.com" width="100%">
+  <img src="assets/v3/intro-light.png" alt="Hi, I'm Ivan. I set up and run production services: Linux servers, Nginx, deployments, backups, and the fix when something breaks. For two years I was the only technical owner of a client's order platform. Looking for a junior DevOps, infrastructure or production support role; building incident-lab now, Terraform and AWS next. Europe, open to remote. English C1, German B1, Ukrainian, Russian. ivan.sazoniuk@gmail.com" width="100%">
 </picture>
 
 <picture>
@@ -27,22 +27,42 @@ Click a card to open the code. The notes under each card explain how it works.
 
 <br>
 
-<a href="https://github.com/systemfailur3/ally">
+<a href="https://github.com/systemfailur3/incident-lab">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/v3/card-ally-dark.png">
-  <img src="assets/v3/card-ally-light.png" alt="Ally: desktop assistant with model failover and a locked-down local API" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/v3/card-incident-lab-dark.png">
+  <img src="assets/v3/card-incident-lab-light.png" alt="incident-lab: a small service with monitoring that I break on purpose and write runbooks for" width="100%">
 </picture>
 </a>
 
 <details>
-<summary><b>How Ally works</b></summary>
+<summary><b>How incident-lab works</b></summary>
 <br>
 
-- Each message is classified first: code or a long question goes to the strongest model, small talk to the fastest.
-- If a model fails before its first token, the next one answers and the reply says so. A failed model sits out a cooldown that grows (60 s, 120 s, 240 s), so the next messages don't wait for the same timeout.
-- The first version listened on `127.0.0.1` with `CORS: *`. Any website you opened could connect to the WebSocket and read the memory or swap API keys. Now the handshake checks the `Origin` and a per-install token that only the Electron app can read.
-- API keys live in the OS keychain, the microphone stops by itself after 60 s, and memory refuses text that looks like a prompt injection.
-- Runs without any model: `ALLY_TOKEN=demo python -m ally_core --demo`
+- FastAPI + PostgreSQL behind Nginx, Prometheus scrapes the app, Grafana shows request and error rates. All in docker compose.
+- I break one thing at a time (stop the db, kill a container, bad config), watch what the dashboards and logs show, fix it and write down how long it took.
+- First drill: with the db stopped users got 500s, but `/health` kept the app green. Now `/ready` runs `SELECT 1` and the Docker healthcheck uses it.
+- Found on the way: the nginx healthcheck had failed 86 times in a row because `localhost` resolved to IPv6 in alpine.
+- `ansible-playbook -i ansible/inventory.ini ansible/deploy.yml` brings it all up and fails if `/ready` or `/orders` don't answer. Runbooks are in `runbooks/`.
+
+</details>
+
+<br>
+
+<a href="https://github.com/systemfailur3/kennylab">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/v3/card-kennylab-dark.png">
+  <img src="assets/v3/card-kennylab-light.png" alt="KENNYLAB: beat store inside a Telegram Mini App" width="100%">
+</picture>
+</a>
+
+<details>
+<summary><b>How KENNYLAB works</b></summary>
+<br>
+
+- Producers add beats through bot commands; buyers browse, listen and pay inside a Mini App.
+- Covers, previews and license files stay in Telegram as `file_id`s. A small proxy streams previews and answers HTTP `Range`, so seeking in the player works.
+- After payment the buyer gets the files and a generated PDF license in the chat; the owner gets a sale report.
+- Runs in Docker behind Caddy, configured through `.env`. `/health` checks the database, not just the process.
 
 </details>
 
@@ -70,42 +90,22 @@ Click a card to open the code. The notes under each card explain how it works.
 
 <br>
 
-<a href="https://github.com/systemfailur3/kennylab">
+<a href="https://github.com/systemfailur3/ally">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/v3/card-kennylab-dark.png">
-  <img src="assets/v3/card-kennylab-light.png" alt="KENNYLAB: beat store inside a Telegram Mini App" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/v3/card-ally-dark.png">
+  <img src="assets/v3/card-ally-light.png" alt="Ally: desktop assistant with model failover and a locked-down local API" width="100%">
 </picture>
 </a>
 
 <details>
-<summary><b>How KENNYLAB works</b></summary>
+<summary><b>How Ally works</b></summary>
 <br>
 
-- Producers add beats through bot commands; buyers browse, listen and pay inside a Mini App.
-- Covers, previews and license files stay in Telegram as `file_id`s. A small proxy streams previews and answers HTTP `Range`, so seeking in the player works.
-- After payment the buyer gets the files and a generated PDF license in the chat; the owner gets a sale report.
-- Runs in Docker behind Caddy, configured through `.env`. `/health` checks the database, not just the process.
-
-</details>
-
-<br>
-
-<a href="https://github.com/systemfailur3/incident-lab">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/v3/card-incident-lab-dark.png">
-  <img src="assets/v3/card-incident-lab-light.png" alt="incident-lab: a small service with monitoring that I break on purpose and write runbooks for" width="100%">
-</picture>
-</a>
-
-<details>
-<summary><b>How incident-lab works</b></summary>
-<br>
-
-- FastAPI + PostgreSQL behind Nginx, Prometheus scrapes the app, Grafana shows request and error rates. All in docker compose.
-- I break one thing at a time (stop the db, kill a container, bad config), watch what the dashboards and logs show, fix it and write down how long it took.
-- First drill: with the db stopped users got 500s, but `/health` kept the app green. Now `/ready` runs `SELECT 1` and the Docker healthcheck uses it.
-- Found on the way: the nginx healthcheck had failed 86 times in a row because `localhost` resolved to IPv6 in alpine.
-- `ansible-playbook -i ansible/inventory.ini ansible/deploy.yml` brings it all up and fails if `/ready` or `/orders` don't answer. Runbooks are in `runbooks/`.
+- Each message is classified first: code or a long question goes to the strongest model, small talk to the fastest.
+- If a model fails before its first token, the next one answers and the reply says so. A failed model sits out a cooldown that grows (60 s, 120 s, 240 s), so the next messages don't wait for the same timeout.
+- The first version listened on `127.0.0.1` with `CORS: *`. Any website you opened could connect to the WebSocket and read the memory or swap API keys. Now the handshake checks the `Origin` and a per-install token that only the Electron app can read.
+- API keys live in the OS keychain, the microphone stops by itself after 60 s, and memory refuses text that looks like a prompt injection.
+- Runs without any model: `ALLY_TOKEN=demo python -m ally_core --demo`
 
 </details>
 
