@@ -15,7 +15,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/v3/stack-icons-dark.png">
-  <img src="assets/v3/stack-icons-light.png" alt="Stack. Languages: Python, TypeScript, JavaScript, Bash. Backend: FastAPI, Flask, SQLite. Apps: React, Electron, Vite, Tailwind, OpenCV. Ops: Linux, Docker, Nginx, Git, GitHub Actions. Also SQLAlchemy, Playwright, Telegram Bot API, WebSocket, pytest, SQL." width="100%">
+  <img src="assets/v3/stack-icons-light.png" alt="Stack. Ops: Linux, Docker, Nginx, Git, GitHub Actions. Monitor: Prometheus, Grafana, Ansible, PostgreSQL. Languages: Python, Bash, TypeScript, JavaScript. Apps: FastAPI, Flask, SQLite, React, Electron. Also OpenCV, Playwright, SQLAlchemy, Telegram Bot API, pytest, Vite. Next: Terraform, AWS." width="100%">
 </picture>
 
 <picture>
